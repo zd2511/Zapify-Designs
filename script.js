@@ -1,11 +1,14 @@
 
+if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded',()=>{
   const path=location.pathname.split('/').pop()||'index.html';
   document.querySelectorAll('.bottom-nav a').forEach(a=>{if(a.getAttribute('href')===path){a.setAttribute('aria-current','page')}});
-  const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.primary-nav');
-  if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'Close':'Menu'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='Menu'}))}
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=`${(i%3)*75}ms`;observer.observe(el)});
+  if ('IntersectionObserver' in window) {
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=`${(i%3)*75}ms`;observer.observe(el)});
+  } else {
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+  }
   document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
   const progress=document.createElement('div');progress.className='scroll-progress';progress.setAttribute('aria-hidden','true');document.body.appendChild(progress);
   const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform=`scaleX(${max>0?scrollY/max:0})`};addEventListener('scroll',updateProgress,{passive:true});updateProgress();

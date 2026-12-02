@@ -6,6 +6,8 @@ A static, GitHub Pages-compatible redesign of the supplied Zapify Designs websit
 
 Upload the contents of this folder to the repository root (or replace the existing site files), then publish the repository from GitHub Pages. There is no npm install, build command, bundler or server-side runtime.
 
+For GitHub Pages, upload the **contents** of this folder to the publishing source root (not the enclosing folder). GitHub Pages does not process `.htaccess`; redirects and server rewrite rules must be configured elsewhere or implemented with static pages. Keep `CNAME` at the publishing root when using the custom domain.
+
 ## Technology
 
 - HTML5 for the page structure
