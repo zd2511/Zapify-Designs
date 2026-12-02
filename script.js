@@ -9,7 +9,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
   const progress=document.createElement('div');progress.className='scroll-progress';progress.setAttribute('aria-hidden','true');document.body.appendChild(progress);
   const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform=`scaleX(${max>0?scrollY/max:0})`};addEventListener('scroll',updateProgress,{passive:true});updateProgress();
-  if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.service-card,.process-card,.package,.rate-card,.work-card,.demo-card,.audience-card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1100px) rotateX(${-y*2.3}deg) rotateY(${x*2.8}deg) translateY(-3px)`});card.addEventListener('pointerleave',()=>card.style.removeProperty('transform'))})}
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.service-card,.process-card,.package,.rate-card,.work-card,.demo-card,.audience-card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.setProperty('--pointer-x',`${(x+.5)*100}%`);card.style.setProperty('--pointer-y',`${(y+.5)*100}%`);card.style.transform=`perspective(1100px) rotateX(${-y*2.3}deg) rotateY(${x*2.8}deg) translateY(-3px)`});card.addEventListener('pointerleave',()=>{card.style.removeProperty('transform');card.style.removeProperty('--pointer-x');card.style.removeProperty('--pointer-y')})})}
+  const parallaxItems=[...document.querySelectorAll('[data-parallax]')];
+  if(parallaxItems.length && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let ticking=false;
+    const paintParallax=()=>{parallaxItems.forEach(el=>{const r=el.getBoundingClientRect();const offset=(r.top-innerHeight/2)*-.10;el.style.setProperty('--parallax-y',`${Math.max(-65,Math.min(65,offset))}px`)});ticking=false};
+    addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(paintParallax);ticking=true}},{passive:true});paintParallax();
+  }
   const form=document.querySelector('#contactForm');
   if(form){
     const params=new URLSearchParams(location.search),requested=params.get('service');

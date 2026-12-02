@@ -10,7 +10,7 @@ Upload the contents of this folder to the repository root (or replace the existi
 
 - HTML5 for the page structure
 - CSS3 for the responsive design, motion, depth and 3D pointer interactions
-- Vanilla JavaScript for navigation, reveal effects, form-to-WhatsApp behaviour and blog filtering
+- Vanilla JavaScript for navigation, reveal effects, subtle parallax, pointer-responsive card depth, form-to-WhatsApp behaviour and blog filtering
 - JSON-compatible JavaScript content objects for the demo blog articles
 - PNG brand asset retained from the supplied project
 
@@ -19,6 +19,7 @@ Upload the contents of this folder to the repository root (or replace the existi
 - `index.html`
 - `what-we-do.html`
 - `pricing.html`
+- `process.html` (client brief, development, approval, payment and launch workflow)
 - `portfolio.html`
 - `about.html`
 - `contact.html`
@@ -28,6 +29,9 @@ Upload the contents of this folder to the repository root (or replace the existi
 
 - The original Zapify logo asset is retained.
 - The original purple, plum, mauve, orchid and blush palette is retained.
+- The homepage hero, original logo and fixed bottom navigation are preserved.
+- The process page explains the client journey, payment/approval stages and Visual Studio Code development workflow.
+- Pricing now separates once-off website packages from monthly hosting, email and troubleshooting services, with the R170/month package highlighted.
 - The home hero continues to use the original logo-led visual, with a refined background.
 - The previous client work section is separate from the demonstration website section.
 - Social media marketing has been removed from the services and pricing pages. Graphic design of individual social post artwork remains listed as a design deliverable.
