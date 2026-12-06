@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dff0d9">
+<title>Emotional Support Frog — questionable advice, excellent vibes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap');
+:root{--ink:#203b2b;--green:#438b58;--deep:#27623d;--mint:#dff0d9;--cream:#fffaf0;--pink:#f6d9d5;--yellow:#ffe9a8;--card:#fffdf7;--shadow:0 18px 50px #24452b18}
+*{box-sizing:border-box}body{margin:0;background:var(--mint);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;border-radius:50%;z-index:-1;filter:blur(1px);opacity:.55}
+body:before{width:370px;height:370px;background:#c4e3b9;top:-160px;left:-120px}body:after{width:420px;height:420px;background:#f6d9d5;right:-200px;bottom:-180px}
+header{max-width:1120px;margin:auto;padding:25px 28px;display:flex;align-items:center;justify-content:space-between}
+.brand{font:700 21px Fredoka,sans-serif;letter-spacing:-.4px}.brand span{font-size:25px;margin-right:7px}
+.pill{border:1px solid #9fbea0;background:#ffffff88;border-radius:30px;padding:9px 15px;font-size:12px;font-weight:700;letter-spacing:.5px}
+main{max-width:1120px;margin:18px auto 70px;padding:0 24px}
+.intro{text-align:center;margin-bottom:24px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:2.5px;font-weight:800;color:var(--green)}
+h1{font:600 clamp(38px,6vw,68px)/1.04 Fredoka,sans-serif;letter-spacing:-2px;margin:12px 0 10px}
+.intro p{font-size:16px;color:#58705e;margin:0}
+.stage{display:grid;grid-template-columns:1fr 1.04fr;gap:26px;align-items:center}
+.frog-panel{min-height:455px;border-radius:32px;background:#c6e4bb;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:var(--shadow)}
+.sun{position:absolute;width:270px;height:270px;border-radius:50%;background:#f9e7a8;top:48px;left:50%;transform:translateX(-50%)}
+.cloud{position:absolute;font-size:42px;opacity:.55}.cloud.one{top:32px;left:34px}.cloud.two{top:85px;right:35px;font-size:30px}
+.lily{position:absolute;bottom:37px;left:50%;transform:translateX(-50%);width:310px;height:42px;background:#74a96b;border-radius:50%}
+.frog{position:relative;width:250px;height:230px;margin-top:70px;animation:bob 3s ease-in-out infinite;z-index:2}
+.body{position:absolute;width:205px;height:164px;left:23px;bottom:0;background:#62a96b;border:5px solid #397c4c;border-radius:48% 48% 42% 42%;box-shadow:inset -12px -8px #4f965d}
+.cheek{position:absolute;top:105px;width:27px;height:15px;background:#ef9c91;border-radius:50%;opacity:.8;z-index:4}.cheek.left{left:37px}.cheek.right{right:37px}
+.eye{position:absolute;top:12px;width:75px;height:83px;background:#62a96b;border:5px solid #397c4c;border-radius:50%;z-index:3}.eye.left{left:35px}.eye.right{right:35px}
+.white{position:absolute;width:49px;height:56px;background:#fffdf0;border-radius:50%;left:9px;top:11px}
+.pupil{position:absolute;width:19px;height:25px;background:#203b2b;border-radius:50%;left:19px;top:25px;animation:look 5s infinite}
+.pupil:after{content:"";position:absolute;width:6px;height:7px;background:white;border-radius:50%;top:4px;left:4px}
+.mouth{position:absolute;z-index:5;top:119px;left:50%;width:42px;height:18px;border-bottom:4px solid #254a32;border-radius:0 0 50% 50%;transform:translateX(-50%)}
+.belly{position:absolute;width:110px;height:83px;background:#b8d99a;border-radius:50%;left:48px;bottom:13px;opacity:.9}
+.arm{position:absolute;width:38px;height:90px;background:#62a96b;border:5px solid #397c4c;border-radius:30px;top:128px;z-index:4}.arm.left{left:4px;transform:rotate(24deg)}.arm.right{right:4px;transform:rotate(-24deg)}
+.spark{position:absolute;font-size:25px;animation:twinkle 2s infinite}.s1{left:13%;top:40%}.s2{right:14%;top:52%;animation-delay:.7s}.s3{right:23%;top:20%;animation-delay:1.2s}
+.speech{position:absolute;top:25px;right:24px;background:#fffdf2;padding:11px 15px;border-radius:18px 18px 4px 18px;font:600 14px Fredoka,sans-serif;transform:rotate(3deg);box-shadow:0 6px 16px #24452b12;z-index:5}
+.speech:after{content:"";position:absolute;bottom:-8px;right:17px;border-width:9px 0 0 12px;border-style:solid;border-color:transparent transparent transparent #fffdf2}
+.advice-card{background:var(--card);border-radius:32px;padding:34px;box-shadow:var(--shadow);position:relative}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.label{font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#7a987c}
+.mood{background:#f3e9d5;border-radius:20px;padding:8px 12px;font-size:12px;font-weight:700}
+.quote-mark{font:700 60px/ .7 Georgia;color:#a9c99f;margin-bottom:13px}
+#advice{font:600 clamp(23px,3vw,34px)/1.25 Fredoka,sans-serif;min-height:132px;letter-spacing:-.5px}
+.author{font-size:13px;color:#78907b;margin-top:15px;font-weight:600}
+.actions{display:flex;gap:10px;margin-top:27px;flex-wrap:wrap}
+button{font:700 14px 'DM Sans',sans-serif;border:0;border-radius:14px;padding:14px 18px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-3px);box-shadow:0 8px 18px #24452b20}button:active{transform:scale(.97)}
+.primary{background:var(--green);color:white;flex:1}.secondary{background:#edf4e9;color:var(--deep)}.save{background:var(--pink);color:#714a48}
+.categories{margin-top:24px}.categories p{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#78907b;margin:0 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:9px 13px;border:1px solid #d9e5d4;background:#fffdf7;border-radius:30px;font-size:12px;color:#52705a}.chip.active{background:#e1efda;border-color:#80ad7b;color:#285c39}
+.footer{max-width:1120px;margin:0 auto 30px;padding:0 24px;text-align:center;color:#6d8a70;font-size:12px}.footer strong{color:#426a4a}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#203b2b;color:white;padding:12px 18px;border-radius:30px;font-size:13px;opacity:0;transition:.3s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+@keyframes twinkle{0%,100%{transform:scale(.8) rotate(0);opacity:.5}50%{transform:scale(1.2) rotate(18deg);opacity:1}}
+@keyframes look{0%,40%,100%{transform:translateX(0)}50%,70%{transform:translateX(5px)}}
+@media(max-width:760px){header{padding:18px 20px}.stage{grid-template-columns:1fr;gap:16px}.frog-panel{min-height:360px}.frog{transform:scale(.86);margin-top:75px}.advice-card{padding:25px}.intro{margin-top:10px}main{margin-top:12px}.speech{right:15px;top:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span>🐸</span> emotional support frog</div><div class="pill">CERTIFIED? ABSOLUTELY NOT.</div></header>
+<main>
+  <section class="intro"><div class="eyebrow">A tiny pond of questionable wisdom</div><h1>Having a moment?</h1><p>Tell the frog what's up. He has no qualifications, but he does have confidence.</p></section>
+  <section class="stage">
+    <div class="frog-panel" aria-label="An animated cartoon green frog sitting on a lily pad">
+      <div class="sun"></div><div class="cloud one">☁</div><div class="cloud two">☁</div>
+      <div class="speech" id="speech">I am listening. Probably.</div>
+      <div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
+      <div class="frog">
+        <div class="eye left"><div class="white"><div class="pupil"></div></div></div>
+        <div class="eye right"><div class="white"><div class="pupil"></div></div></div>
+        <div class="body"><div class="belly"></div></div>
+        <div class="arm left"></div><div class="arm right"></div>
+        <div class="cheek left"></div><div class="cheek right"></div><div class="mouth"></div>
+      </div><div class="lily"></div>
+    </div>
+    <div class="advice-card">
+      <div class="card-top"><div class="label">Today's deeply unqualified wisdom</div><div class="mood" id="mood">🌱 Gentle chaos</div></div>
+      <div class="quote-mark">“</div>
+      <div id="advice" aria-live="polite">You cannot control everything. Especially not the printer. Let the printer win this round.</div>
+      <div class="author">— Sir Hops-a-Lot, life coach (self-appointed)</div>
+      <div class="actions"><button class="primary" id="newAdvice">Give me advice ↗</button><button class="secondary" id="copy">Copy</button><button class="save" id="save">♡ Save</button></div>
+      <div class="categories"><p>Choose your current situation</p><div class="chips">
+        <button class="chip active" data-category="all">Surprise me</button><button class="chip" data-category="work">Work stuff</button><button class="chip" data-category="love">Love & people</button><button class="chip" data-category="life">Existential dread</button><button class="chip" data-category="motivation">Motivation</button><button class="chip" data-category="chaos">Pure chaos</button>
+      </div></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">Remember: the frog is fictional. Your feelings are real. <strong>Drink some water, little human.</strong> 🐸</footer>
+<div class="toast" id="toast">Saved to your frog-approved collection.</div>
+<script>
+const advice=[
+{c:"work",m:"💼 Workplace wisdom",t:"Reply to that email when you are ready. It has already waited 47 minutes. It can wait 48."},
+{c:"work",m:"🫖 Office survival",t:"Your job is not your entire personality. You are also a person who could, hypothetically, own a tiny hat."},
+{c:"work",m:"📎 Professional-ish",t:"If the meeting could have been an email, spiritually leave the meeting."},
+{c:"love",m:"💗 Romantic nonsense",t:"If they wanted to, they would. If you wanted to, you would. If neither of you does, congratulations: peace."},
+{c:"love",m:"🌷 People problems",t:"You are not a customer service desk for people who refuse to manage their own emotions."},
+{c:"love",m:"🐸 Heart advice",t:"Never beg someone to see your worth. Frogs do not audition for ponds."},
+{c:"life",m:"🌌 Big feelings",t:"You do not need to have your whole life figured out. Even Google Maps recalculates."},
+{c:"life",m:"🍃 Tiny perspective",t:"Maybe you are not behind. Maybe you are just taking the scenic route. There are snacks on this route, hopefully."},
+{c:"life",m:"🫧 Existential-ish",t:"Some days the win is simply being a little creature who did their best. Today, you are that creature."},
+{c:"motivation",m:"⚡ Frog-powered",t:"Do it badly. Do it nervously. Do it with a snack in your hand. Just begin, little champion."},
+{c:"motivation",m:"🌱 Tiny steps",t:"You don't need a five-year plan. You need to stand up and find the thing you put down 11 minutes ago."},
+{c:"motivation",m:"🏆 Excellence adjacent",t:"Progress is progress, even if it looks like opening the document and staring at it. We call that a soft launch."},
+{c:"chaos",m:"🌀 Pond philosophy",t:"Have you considered becoming mysterious? Cancel one plan, wear a large hat, and refuse to elaborate."},
+{c:"chaos",m:"🧃 Emergency wisdom",t:"If life gives you lemons, put them in a little bowl. A bowl makes everything look intentional."},
+{c:"chaos",m:"🧦 Advanced strategy",t:"The laundry chair is not a failure. It is a textile-based ecosystem. Respect its culture."},
+{c:"all",m:"🌱 Gentle chaos",t:"You cannot control everything. Especially not the printer. Let the printer win this round."},
+{c:"all",m:"🐸 Deep thoughts",t:"Take a deep breath. Unclench your jaw. Release your shoulders. You are not being hunted by a Victorian ghost."},
+{c:"all",m:"☀️ Pond wisdom",t:"You have survived 100% of your weird little days so far. Frankly, your record is impressive."}
+];
+let category="all", current=advice[15];
+const el=id=>document.getElementById(id);
+function pick(){let pool=advice.filter(a=>category==="all"||a.c===category||a.c==="all");let next;do{next=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&next===current);current=next;el("advice").textContent=current.t;el("mood").textContent=current.m;el("speech").textContent=["Hmm. Interesting.","Have you tried a snack?","I support you. Mostly.","Ribbit. That's tough.","Let's unpack that. Gently."][Math.floor(Math.random()*5)];}
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.category;pick()}));
+el("newAdvice").addEventListener("click",pick);
+function toast(msg){el("toast").textContent=msg;el("toast").classList.add("show");setTimeout(()=>el("toast").classList.remove("show"),2100)}
+el("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("“"+current.t+"” — Sir Hops-a-Lot");toast("Copied. Go forth and be wise-ish.")}catch(e){toast("Clipboard unavailable in this browser.")}});
+el("save").addEventListener("click",()=>{let saved=JSON.parse(localStorage.getItem("frogSaved")||"[]");if(!saved.includes(current.t)){saved.push(current.t);localStorage.setItem("frogSaved",JSON.stringify(saved));toast("Saved to your frog-approved collection.")}else toast("This little wisdom is already saved.")});
+</script>
+</body></html>

@@ -40,3 +40,10 @@ For GitHub Pages, upload the **contents** of this folder to the publishing sourc
 - The website is static. The contact form prepares a WhatsApp message and does not store submissions.
 - The `partials` folder contains the shared header and footer fragments for future maintenance. The current pages keep the shared navigation and footer in their HTML so the core links remain visible to search engines and work without JavaScript.
 - The portfolio includes links to the existing client sites supplied in the original website.
+
+
+## Portfolio demo additions
+- Project demos are integrated locally under `demos/` (Little Froggy, Silly Project and Petal Pixel Studio).
+- Demo websites include Zapifyily Shops (shop admin concept) and Zapify Menu (Cape Town restaurant concept).
+- Previous work includes live previews for Grief & Grace and Glam by Riekie.
+- Zapifyily Shops admin demo password: `demo`. Demo records are stored in browser local storage; no live payments, orders or booking backend is connected.

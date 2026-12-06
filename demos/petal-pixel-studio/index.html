@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffaf1">
+<title>Petal Pixel Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--ink:#354238;--muted:#7d887a;--cream:#fffaf1;--paper:#fffdf8;--line:#e9e5d8;--green:#66866a;--green-dark:#496b50;--pink:#f4d8d2;--yellow:#f5df8e;--shadow:0 14px 40px #59664a14}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}
+.topbar{height:76px;padding:0 clamp(16px,4vw,54px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fffdf8d9;backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:14px;background:#f8e8ad;display:grid;place-items:center;font-size:25px;box-shadow:inset 0 0 0 1px #e9d995}.brand-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;letter-spacing:-.5px}.brand-name span{color:var(--green)}.brand-sub{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:1px}
+.top-actions{display:flex;align-items:center;gap:9px}.pill{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 15px;color:var(--ink);font-size:12px;font-weight:700}.pill:hover,.tool:hover{border-color:#a8b99f;background:#f7faf4}.pill.primary{background:var(--green);color:white;border-color:var(--green)}.pill.primary:hover{background:var(--green-dark)}
+main{max-width:1440px;margin:auto;padding:30px clamp(14px,3vw,42px) 54px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:5px 0 24px}.eyebrow{color:var(--green);font-size:10px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}.intro h1{font:700 clamp(28px,4vw,42px)/1.08 'Playfair Display',serif;margin:8px 0 7px;letter-spacing:-.8px}.intro p{margin:0;color:var(--muted);font-size:13px}.save-state{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px;white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:#83a47d}
+.workspace{display:grid;grid-template-columns:224px minmax(0,1fr) 248px;gap:16px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.side{padding:17px}.panel-title{font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:#859080;margin:0 0 14px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tool{border:1px solid var(--line);background:#fff;border-radius:11px;min-height:66px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;font-weight:700;transition:.15s}.tool .ico{font-size:19px;line-height:1}.tool.active{border-color:var(--green);background:#edf4eb;color:var(--green-dark);box-shadow:inset 0 0 0 1px #b8cbb5}
+.divider{height:1px;background:var(--line);margin:18px 0}.field{margin:0 0 15px}.field-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11px;font-weight:700}.field-head small{font:10px 'DM Mono',monospace;color:var(--muted)}.field select,.field input[type=number]{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:white;color:var(--ink);font-size:12px;outline:none}.field input[type=range]{width:100%;accent-color:var(--green)}.hint{font-size:10px;color:var(--muted);line-height:1.5;margin-top:6px}
+.canvas-panel{padding:16px;min-width:0}.canvas-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.canvas-label{font-size:12px;font-weight:800}.canvas-meta{font:10px 'DM Mono',monospace;color:var(--muted)}.canvas-wrap{background:#f1efe6;border:1px solid #e5e2d7;border-radius:13px;min-height:420px;height:min(62vw,610px);max-height:650px;display:grid;place-items:center;overflow:hidden;position:relative;padding:18px;background-image:radial-gradient(#d8d6ca 1px,transparent 1px);background-size:14px 14px}
+#art{display:block;image-rendering:pixelated;image-rendering:crisp-edges;width:100%;height:auto;max-width:none;max-height:none;flex:0 0 auto;box-shadow:0 8px 28px #34452b20;touch-action:none;cursor:crosshair}
+.canvas-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px;flex-wrap:wrap}.history{display:flex;gap:7px}.icon-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font-size:15px}.icon-btn:disabled{opacity:.35;cursor:not-allowed}.canvas-help{font-size:10px;color:var(--muted)}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.swatch{aspect-ratio:1;border:2px solid white;outline:1px solid #e5e2d8;border-radius:9px;position:relative}.swatch.selected{outline:2px solid var(--green);transform:scale(1.06)}.swatch.selected:after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-shadow:0 1px 4px #333;font-size:14px;font-weight:800}.color-row{display:flex;align-items:center;gap:8px;margin-top:10px}.color-row input[type=color]{width:36px;height:34px;border:1px solid var(--line);background:white;border-radius:8px;padding:2px}.color-row span{font-size:10px;color:var(--muted)}.mini-btn{border:1px solid var(--line);background:white;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:700;color:var(--ink)}
+.bottom-note{text-align:center;color:#98a08f;font-size:10px;margin-top:22px;letter-spacing:.5px}.bottom-note span{color:#d39b8f}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#354238;color:white;padding:11px 16px;border-radius:999px;font-size:12px;box-shadow:0 8px 30px #0002;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.workspace{grid-template-columns:190px minmax(0,1fr)}.right-side{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}.right-side .panel-section{min-width:0}.canvas-wrap{height:58vw;min-height:340px}}
+@media(max-width:650px){.topbar{height:64px}.brand-name{font-size:18px}.brand-sub{font-size:8px}.top-actions .pill:not(.primary){display:none}main{padding-top:21px}.intro{align-items:start;flex-direction:column;margin-bottom:17px}.workspace{grid-template-columns:1fr;gap:12px}.left-side{order:2}.canvas-panel{order:1;padding:11px}.right-side{order:3;grid-column:auto;grid-template-columns:1fr}.canvas-wrap{height: min(105vw,480px);min-height:280px;padding:10px}.side{padding:14px}.tools{grid-template-columns:repeat(6,1fr)}.tool{min-height:58px}.tool .ico{font-size:17px}.tool span:last-child{font-size:9px}.canvas-help{display:none}.intro h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="brand-mark">🌼</div><div><div class="brand-name">Petal <span>Pixel</span></div></div></div>
+ <div class="top-actions"><button class="pill" id="newBtn">＋ New canvas</button><button class="pill" id="saveProject">Save project</button><button class="pill primary" id="exportBtn">↓ Export PNG</button></div>
+</header>
+<main>
+ <section class="intro"><div><div class="eyebrow">✿ Your tiny art studio</div><h1>Make something lovely.</h1><p>Little pixels, big imagination. Create, play, and make it yours.</p></div><div class="save-state"><i class="dot"></i><span id="saveStatus">Autosave is on</span></div></section>
+ <section class="workspace">
+  <aside class="panel side left-side">
+   <h2 class="panel-title">Your tools</h2>
+   <div class="tools">
+    <button class="tool active" data-tool="pen"><span class="ico">✎</span><span>Pen</span></button>
+    <button class="tool" data-tool="eraser"><span class="ico">◩</span><span>Eraser</span></button>
+    <button class="tool" data-tool="fill"><span class="ico">▧</span><span>Fill</span></button>
+    <button class="tool" data-tool="picker"><span class="ico">⌖</span><span>Picker</span></button>
+    <button class="tool" data-tool="line"><span class="ico">／</span><span>Line</span></button>
+    <button class="tool" data-tool="rect"><span class="ico">□</span><span>Square</span></button>
+   </div>
+   <div class="divider"></div>
+   <h2 class="panel-title">Canvas settings</h2>
+   <div class="field"><div class="field-head"><label for="size">Canvas size</label><small id="sizeLabel">32 × 32</small></div><select id="size"><option value="16">16 × 16 · Tiny</option><option value="24">24 × 24 · Small</option><option value="32" selected>32 × 32 · Classic</option><option value="48">48 × 48 · Medium</option><option value="64">64 × 64 · Detailed</option></select><div class="hint">Changing size starts a fresh canvas.</div></div>
+   <div class="field"><div class="field-head"><label for="gridToggle">Grid lines</label><small id="gridLabel">On</small></div><input id="gridToggle" type="range" min="0" max="1" value="1" step="1"></div>
+   <div class="field"><div class="field-head"><label for="zoom">Zoom</label><small id="zoomLabel">100%</small></div><input id="zoom" type="range" min="60" max="150" value="100"></div>
+   <div class="divider"></div>
+   <div class="history"><button class="icon-btn" id="undo" title="Undo">↶</button><button class="icon-btn" id="redo" title="Redo">↷</button><button class="icon-btn" id="clear" title="Clear canvas">⌫</button></div>
+  </aside>
+  <section class="panel canvas-panel">
+   <div class="canvas-top"><div class="canvas-label">Untitled creation <span style="color:#e0b95f">✿</span></div><div class="canvas-meta" id="dimensions">32 × 32 PX</div></div>
+   <div class="canvas-wrap" id="canvasWrap"><canvas id="art" width="32" height="32" aria-label="Pixel art drawing canvas"></canvas></div>
+   <div class="canvas-footer"><div class="history"><button class="mini-btn" id="mirrorH">↔ Flip H</button><button class="mini-btn" id="mirrorV">↕ Flip V</button><button class="mini-btn" id="downloadProject">⇩ Download .json</button></div><div class="canvas-help">Click or drag to draw · Shift + drag for straight lines</div></div>
+  </section>
+  <aside class="panel side right-side">
+   <section class="panel-section"><h2 class="panel-title">Petal palette</h2><div class="palette" id="palette"></div><div class="color-row"><input type="color" id="customColor" value="#66866a" aria-label="Choose custom color"><span>Custom colour</span><button class="mini-btn" id="addColor">＋ Add</button></div><div class="hint">Choose a shade, then paint your canvas.</div></section>
+  </aside>
+ </section>
+ <div class="bottom-note">Creation by Zapify Designs</div>
+</main>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" accept="application/json,.json" hidden>
+<script>
+(() => {
+const $=s=>document.querySelector(s), canvas=$('#art'), ctx=canvas.getContext('2d',{alpha:false});
+const colors=['#66866a','#9db58b','#c7d7b5','#f5df8e','#e7b7a8','#d88f8d','#fffaf1','#f0e8d6','#b7a18e','#514039','#8298ad','#5b6d82','#343d38','#ffffff','#000000'];
+let n=32, pixels=[], selected='#66866a', tool='pen', showGrid=true, zoom=100, drawing=false, start=null, preview=null, undoStack=[],redoStack=[],custom=[];
+const palette=$('#palette');
+function blank(size){n=size;pixels=Array.from({length:n},()=>Array(n).fill(null));undoStack=[];redoStack=[];canvas.width=n;canvas.height=n;$('#sizeLabel').textContent=n+' × '+n;$('#dimensions').textContent=n+' × '+n+' PX';render();updateHistory();autosave();}
+function snapshot(){return pixels.map(row=>row.slice())}
+function pushHistory(){undoStack.push(snapshot());if(undoStack.length>80)undoStack.shift();redoStack=[];updateHistory()}
+function updateHistory(){$('#undo').disabled=!undoStack.length;$('#redo').disabled=!redoStack.length}
+function render(){const s=canvas.width;ctx.clearRect(0,0,s,s);ctx.fillStyle='#fffdf8';ctx.fillRect(0,0,s,s);for(let y=0;y<n;y++)for(let x=0;x<n;x++){if(pixels[y][x]){ctx.fillStyle=pixels[y][x];ctx.fillRect(x,y,1,1)}}if(showGrid&&n<=48){ctx.beginPath();ctx.strokeStyle='rgba(87,105,82,.16)';ctx.lineWidth=.025;for(let i=0;i<=n;i++){ctx.moveTo(i,0);ctx.lineTo(i,n);ctx.moveTo(0,i);ctx.lineTo(n,i)}ctx.stroke()}if(preview){ctx.fillStyle=selected;preview.forEach(([x,y])=>{ctx.globalAlpha=.7;ctx.fillRect(x,y,1,1)});ctx.globalAlpha=1}}
+function rebuildPalette(){palette.innerHTML='';[...colors,...custom].forEach(c=>{let b=document.createElement('button');b.className='swatch'+(c===selected?' selected':'');b.style.background=c;b.title=c;b.setAttribute('aria-label','Select '+c);b.onclick=()=>{selected=c;rebuildPalette()};palette.appendChild(b)})}
+function setTool(t){tool=t;document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));canvas.style.cursor=t==='picker'?'copy':t==='fill'?'cell':'crosshair'}
+function pos(e){const r=canvas.getBoundingClientRect();return [Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left)/r.width*n))),Math.max(0,Math.min(n-1,Math.floor((e.clientY-r.top)/r.height*n)))]}
+function paint(x,y,c=selected){if(x>=0&&y>=0&&x<n&&y<n)pixels[y][x]=c}
+function linePoints(x0,y0,x1,y1){let out=[],dx=Math.abs(x1-x0),sx=x0<x1?1:-1,dy=-Math.abs(y1-y0),sy=y0<y1?1:-1,err=dx+dy;while(true){out.push([x0,y0]);if(x0===x1&&y0===y1)break;let e=2*err;if(e>=dy){err+=dy;x0+=sx}if(e<=dx){err+=dx;y0+=sy}}return out}
+function shapePoints(a,b,rect=false){if(!rect)return linePoints(...a,...b);let out=[];for(let x=Math.min(a[0],b[0]);x<=Math.max(a[0],b[0]);x++){out.push([x,a[1]],[x,b[1]])}for(let y=Math.min(a[1],b[1]);y<=Math.max(a[1],b[1]);y++){out.push([a[0],y],[b[0],y])}return [...new Map(out.map(p=>[p.join(','),p])).values()]}
+function flood(x,y,target,repl){if(target===repl)return;let stack=[[x,y]],seen=new Set();while(stack.length){let [a,b]=stack.pop(),k=a+','+b;if(a<0||b<0||a>=n||b>=n||seen.has(k)||pixels[b][a]!==target)continue;seen.add(k);pixels[b][a]=repl;stack.push([a+1,b],[a-1,b],[a,b+1],[a,b-1])}}
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);let p=pos(e);if(tool==='picker'){if(pixels[p[1]][p[0]])selected=pixels[p[1]][p[0]];rebuildPalette();return}pushHistory();drawing=true;start=p;if(tool==='fill'){flood(...p,pixels[p[1]][p[0]],selected);drawing=false;render();autosave();return}if(tool==='pen'||tool==='eraser')paint(...p,tool==='eraser'?null:selected);render()});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;let p=pos(e);if(tool==='pen'||tool==='eraser'){paint(...p,tool==='eraser'?null:selected);render()}else{preview=shapePoints(start,p,tool==='rect');render()}});
+function endDraw(e){if(!drawing)return;let p=pos(e);if(tool==='line'||tool==='rect')shapePoints(start,p,tool==='rect').forEach(([x,y])=>paint(x,y));preview=null;drawing=false;render();autosave()}
+canvas.addEventListener('pointerup',endDraw);canvas.addEventListener('pointercancel',endDraw);
+document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
+$('#size').onchange=e=>{if(confirm('Start a new '+e.target.value+' × '+e.target.value+' canvas? Your current artwork will be replaced.'))blank(+e.target.value);else e.target.value=n};
+$('#gridToggle').oninput=e=>{showGrid=!!+e.target.value;$('#gridLabel').textContent=showGrid?'On':'Off';render()};
+$('#zoom').oninput=e=>{zoom=+e.target.value;$('#zoomLabel').textContent=zoom+'%';canvas.style.width=`${zoom}%`;canvas.style.transform='none';};
+$('#undo').onclick=()=>{if(!undoStack.length)return;redoStack.push(snapshot());pixels=undoStack.pop();render();updateHistory();autosave()};
+$('#redo').onclick=()=>{if(!redoStack.length)return;undoStack.push(snapshot());pixels=redoStack.pop();render();updateHistory();autosave()};
+$('#clear').onclick=()=>{if(confirm('Clear your artwork?')){pushHistory();pixels=Array.from({length:n},()=>Array(n).fill(null));render();autosave()}};
+$('#newBtn').onclick=()=>{if(confirm('Start a fresh canvas?'))blank(n)};
+$('#customColor').oninput=e=>selected=e.target.value;
+$('#addColor').onclick=()=>{if(!custom.includes($('#customColor').value))custom.push($('#customColor').value);selected=$('#customColor').value;rebuildPalette()};
+function exportPNG(){const out=document.createElement('canvas');out.width=n*16;out.height=n*16;let c=out.getContext('2d');c.imageSmoothingEnabled=false;c.fillStyle='#fffdf8';c.fillRect(0,0,out.width,out.height);pixels.forEach((row,y)=>row.forEach((v,x)=>{if(v){c.fillStyle=v;c.fillRect(x*16,y*16,16,16)}}));let a=document.createElement('a');a.download='petal-pixel-art.png';a.href=out.toDataURL('image/png');a.click();toast('Your PNG is ready! 🌼')}
+$('#exportBtn').onclick=exportPNG;
+function project(){return {app:'Petal Pixel Studio',version:1,size:n,pixels,customColors:custom,selectedColor:selected}}
+function downloadJSON(){let blob=new Blob([JSON.stringify(project())],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='petal-pixel-project.json';a.click();URL.revokeObjectURL(a.href);toast('Project downloaded')}
+$('#downloadProject').onclick=downloadJSON;$('#saveProject').onclick=()=>{downloadJSON()};
+$('#fileInput').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.pixels||!d.size||d.pixels.length!==d.size)throw Error();n=d.size;pixels=d.pixels;custom=d.customColors||[];selected=d.selectedColor||selected;canvas.width=n;canvas.height=n;$('#size').value=[16,24,32,48,64].includes(n)?n:32;$('#sizeLabel').textContent=n+' × '+n;$('#dimensions').textContent=n+' × '+n+' PX';rebuildPalette();render();pushHistory();toast('Project opened successfully')}catch{toast('That project file could not be opened')}};r.readAsText(f);e.target.value=''};
+$('#saveProject').addEventListener('contextmenu',e=>{e.preventDefault();$('#fileInput').click()});
+$('#mirrorH').onclick=()=>{pushHistory();pixels=pixels.map(r=>r.slice().reverse());render();autosave()};
+$('#mirrorV').onclick=()=>{pushHistory();pixels.reverse();render();autosave()};
+let toastTimer;function toast(msg){let t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
+let saveTimer;function autosave(){clearTimeout(saveTimer);$('#saveStatus').textContent='Saving…';saveTimer=setTimeout(()=>{try{localStorage.setItem('petalPixelStudio',JSON.stringify(project()));$('#saveStatus').textContent='All changes saved'}catch{$('#saveStatus').textContent='Autosave unavailable'}},250)}
+function restore(){try{let d=JSON.parse(localStorage.getItem('petalPixelStudio'));if(d&&d.pixels&&d.pixels.length===d.size){n=d.size;pixels=d.pixels;custom=d.customColors||[];selected=d.selectedColor||selected;canvas.width=n;canvas.height=n;$('#size').value=n;$('#sizeLabel').textContent=n+' × '+n;$('#dimensions').textContent=n+' × '+n+' PX'}}catch{}}
+restore();canvas.style.width='100%';rebuildPalette();render();updateHistory();
+})();
+</script>
+</body></html>
