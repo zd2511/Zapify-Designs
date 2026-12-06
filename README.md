@@ -47,3 +47,7 @@ For GitHub Pages, upload the **contents** of this folder to the publishing sourc
 - Demo websites include Zapifyily Shops (shop admin concept) and Zapify Menu (Cape Town restaurant concept).
 - Previous work includes live previews for Grief & Grace and Glam by Riekie.
 - Zapifyily Shops admin demo password: `demo`. Demo records are stored in browser local storage; no live payments, orders or booking backend is connected.
+
+
+### Meyerton Plumbing Co.
+A photographic plumbing services landing-page concept for Meyerton, with copper pipe imagery, service cards and contact actions. Open `demos/meyerton-plumbing/index.html`. The phone number and email are fictional demo contact details.
