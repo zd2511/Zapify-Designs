@@ -1,0 +1,38 @@
+const $=(s,r=document)=>r.querySelector(s);const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shell=$('.nav-shell'),toggle=$('.menu-toggle');
+if(toggle&&shell){toggle.addEventListener('click',()=>{const open=shell.classList.toggle('expanded');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Collapse navigation':'Expand navigation')});document.addEventListener('click',e=>{if(!shell.contains(e.target)&&shell.classList.contains('expanded')){shell.classList.remove('expanded');toggle.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){shell.classList.remove('expanded');toggle.setAttribute('aria-expanded','false')}})}
+const current=location.pathname.split('/').pop()||'index.html';$$('.nav-link').forEach(a=>{if(a.getAttribute('href')===current)a.classList.add('active')});
+$$('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{const f=btn.dataset.filter;$$('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));$$('[data-category]').forEach(card=>card.classList.toggle('hidden',f!=='all'&&card.dataset.category!==f))}));
+const cookie=$('.cookie');if(cookie&&!localStorage.getItem('zapify-cookie-choice'))setTimeout(()=>cookie.classList.add('show'),1200);$$('[data-cookie]').forEach(b=>b.addEventListener('click',()=>{localStorage.setItem('zapify-cookie-choice',b.dataset.cookie);cookie?.classList.remove('show')}));
+const form=$('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent('Website enquiry from '+d.get('name'));const body=encodeURIComponent(`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nService: ${d.get('service')}\nBudget: ${d.get('budget')||'Not specified'}\n\n${d.get('message')}`);location.href=`mailto:info@zapifydesigns.co.za?subject=${subject}&body=${body}`});
+
+;(()=>{const all=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.addEventListener('pointermove',e=>{const c=e.target.closest('.glass-card,.service-detail,.tech');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')});
+const nav=document.querySelector('.nav-links'),shell=document.querySelector('.nav-shell');
+if(nav){const pill=document.createElement('i');pill.className='nav-pill';nav.prepend(pill);let cur;
+const to=a=>{cur=a;const ok=a&&!a.classList.contains('nav-cta');pill.style.opacity=ok?1:0;if(ok)Object.assign(pill.style,{width:a.offsetWidth+'px',height:a.offsetHeight+'px',transform:`translate(${a.offsetLeft}px,${a.offsetTop}px)`})};
+const home=()=>to(nav.querySelector('.active'));all('.nav-link').forEach(a=>['pointerenter','focus'].forEach(v=>a.addEventListener(v,()=>to(a))));nav.addEventListener('pointerleave',home);shell.addEventListener('transitionend',()=>to(cur||nav.querySelector('.active')));home()}
+addEventListener('scroll',()=>shell&&shell.style.setProperty('--p',scrollY/(document.documentElement.scrollHeight-innerHeight||1)),{passive:true});
+if(!still){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);setTimeout(()=>x.target.classList.remove('rv','in'),1200)}}),{threshold:.08});all('.glass-card').forEach((c,i)=>{c.classList.add('rv');c.style.transitionDelay=(i%3)*.08+'s';io.observe(c);c.addEventListener('pointerenter',()=>c.style.transitionDelay='0s')})}
+all('[data-shot]').forEach(b=>{const t=new Image();t.onload=()=>b.querySelector('img').src=t.src;t.src=b.dataset.shot});
+if(innerWidth>760){const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const b=x.target;io.unobserve(b);const f=document.createElement('iframe');f.src=b.dataset.live;f.title='Live preview';f.tabIndex=-1;f.setAttribute('sandbox','allow-scripts allow-same-origin');const fit=()=>f.style.transform=`scale(${b.clientWidth/1280})`;fit();addEventListener('resize',fit);f.onload=()=>f.classList.add('on');b.append(f)}),{rootMargin:'200px'});all('[data-live]').forEach(b=>io.observe(b))}
+const m=document.querySelector('[data-january]');if(m){const now=new Date(),a=new Date('2027-01-01T00:00:00+02:00'),z=new Date('2027-02-01T00:00:00+02:00');m.textContent=now<a?'January special, opens 1 January 2027':now<z?`January special, ${Math.ceil((z-now)/864e5)} days left`:'New business package'}})();
+
+;(()=>{const Q=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+Q('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.tabbed');t.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});t.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('hidden',p.dataset.panel!==b.dataset.tab))}));
+if(still)return;
+Q('.portfolio-card,.rate,.art-card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*7+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*7+'deg')}));
+addEventListener('scroll',()=>{if(scrollY<900)Q('.hero,.page-hero').forEach(h=>h.style.setProperty('--sy',scrollY*.25+'px'))},{passive:true});
+const c=document.querySelector('.foot-wave');if(!c)return;const g=c.getContext('2d');let mx=-999,my=-999,run=false,t=0;
+c.parentElement.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});c.parentElement.addEventListener('pointerleave',()=>mx=my=-999);
+function draw(){if(!run)return;const w=c.width=c.clientWidth,h=c.height=c.clientHeight;t+=.025;for(let x=8;x<w;x+=22)for(let j=0;j<6;j++){const y=h/2+(j-2.5)*30+Math.sin(x*.014+t+j*.5)*14,n=Math.max(0,1-Math.hypot(x-mx,y-my)/120);g.fillStyle=`rgba(53,229,227,${.13+n*.85})`;g.beginPath();g.arc(x,y-n*14,1.3+n*2.4,0,7);g.fill()}requestAnimationFrame(draw)}
+new IntersectionObserver(([e])=>{const was=run;run=e.isIntersecting;if(run&&!was)draw()}).observe(c)})();
+
+;document.querySelectorAll('[data-own]').forEach(b=>new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const f=document.createElement('iframe');f.src=b.dataset.own;f.title='Concept preview';f.tabIndex=-1;const fit=()=>f.style.transform=`scale(${b.clientWidth/1280})`;fit();addEventListener('resize',fit);f.onload=()=>f.classList.add('on');b.append(f)},{rootMargin:'100px'}).observe(b));
+
+;(()=>{const d=document.querySelector('.gd-view');if(!d)return;document.querySelectorAll('.gd-open').forEach(b=>b.addEventListener('click',()=>{d.replaceChildren(b.firstElementChild.cloneNode(true));d.showModal()}));d.addEventListener('click',()=>d.close())})();
+
+;(()=>{const W=t=>'https://wa.me/27743899657?text='+encodeURIComponent('Hello Zapify Designs, '+t);
+document.querySelectorAll('.glass-card a.button[href^="contact"]').forEach(a=>{const h=a.closest('.glass-card').querySelector('h3');if(h){a.href=W('I would like to enquire about: '+h.textContent+'.');a.target='_blank'}});
+document.querySelectorAll('.rate').forEach(r=>{r.tabIndex=0;r.role='button';const go=()=>open(W('I would like a quote for: '+r.querySelector('span').textContent+'.'),'_blank');r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}});
+const f=document.getElementById('contact-form');if(f){const b=document.createElement('button');b.type='button';b.className='button glass';b.textContent='Send on WhatsApp';b.style.marginTop='10px';b.onclick=()=>{if(!f.reportValidity())return;const d=new FormData(f);open(W(`my name is ${d.get('name')} (${d.get('email')}). Service: ${d.get('service')}. ${d.get('message')||''}`),'_blank')};f.append(b)}})();
